@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="WeatherGPT - simple hyperlocal weather guidance." />
+    <title>WeatherGPT</title>
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/layout.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <a class="brand" href="#dashboard" aria-label="WeatherGPT dashboard">
+          <span class="brand-mark" aria-hidden="true">W</span>
+          <span>Weather<span>GPT</span></span>
+        </a>
+
+        <nav class="nav-list">
+          <a class="nav-item is-active" href="#dashboard"><span class="nav-icon" aria-hidden="true">01</span>Dashboard</a>
+          <a class="nav-item" href="#map"><span class="nav-icon" aria-hidden="true">02</span>Weather map</a>
+          <a class="nav-item" href="#forecast"><span class="nav-icon" aria-hidden="true">03</span>Forecast</a>
+          <a class="nav-item" href="#alerts"><span class="nav-icon" aria-hidden="true">04</span>Alerts</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button class="quiet-button language-button" id="language-button" type="button">English</button>
+          <div class="profile"><span class="avatar">S</span><span><strong>Suman</strong><small>WeatherGPT user</small></span></div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="dashboard">
+        <header class="topbar">
+          <button class="menu-button" id="menu-button" type="button" aria-label="Open navigation">Menu</button>
+          <div>
+            <p class="eyebrow">Wednesday, 26 August</p>
+            <h1>Weather, made clear.</h1>
+          </div>
+          <button class="location-button" id="location-button" type="button" aria-live="polite">
+            <span class="location-dot" aria-hidden="true"></span><span id="location-name">Use my location</span>
+          </button>
+        </header>
+
+        <section class="hero" aria-labelledby="assistant-title">
+          <div class="hero-copy">
+            <p class="section-label">YOUR WEATHER ASSISTANT</p>
+            <h2 id="assistant-title">Ask a simple question.<br />Get a useful answer.</h2>
+            <p>WeatherGPT turns weather data into practical guidance for your day.</p>
+          </div>
+          <form class="ask-form" id="weather-form">
+            <label class="sr-only" for="weather-question">Ask a weather question</label>
+            <input id="weather-question" type="text" placeholder="Will it rain in my village tomorrow?" autocomplete="off" />
+            <button class="primary-button" type="submit">Ask WeatherGPT</button>
+          </form>
+          <div class="prompt-list" aria-label="Suggested questions">
+            <button type="button" data-prompt="Will it rain tomorrow?">Will it rain tomorrow?</button>
+            <button type="button" data-prompt="Should I carry an umbrella?">Should I carry an umbrella?</button>
+            <button type="button" data-prompt="Is there an alert near me?">Any alerts near me?</button>
+          </div>
+          <p class="answer" id="weather-answer" aria-live="polite"></p>
+        </section>
+
+        <section class="dashboard-grid" aria-label="Weather overview">
+          <article class="card current-card">
+            <div class="card-heading"><span>Current weather</span><span class="freshness">Updated now</span></div>
+            <div class="weather-overview">
+              <div class="weather-symbol" aria-hidden="true"><span></span></div>
+              <div><strong class="temperature">32<span>&deg;</span></strong><p>Feels like 36&deg;</p></div>
+              <div class="condition"><strong>Partly cloudy</strong><span>High 34&deg; / Low 27&deg;</span></div>
+            </div>
+            <dl class="metrics">
+              <div><dt>Humidity</dt><dd>62%</dd></div>
+              <div><dt>Wind</dt><dd>12 km/h</dd></div>
+              <div><dt>Visibility</dt><dd>8 km</dd></div>
+              <div><dt>Rain chance</dt><dd>30%</dd></div>
+            </dl>
+          </article>
+
+          <article class="card alert-card" id="alerts">
+            <div class="card-heading"><span>Local alerts</span><span class="count-badge">2 active</span></div>
+            <div class="alert-item alert-warning"><span class="alert-status">!</span><div><strong>Thunderstorm watch</strong><p>Possible between 4 PM and 8 PM today.</p></div></div>
+            <div class="alert-item"><span class="alert-status">i</span><div><strong>Monsoon advisory</strong><p>Keep rain protection while commuting.</p></div></div>
+          </article>
+
+          <article class="card forecast-card" id="forecast">
+            <div class="card-heading"><span>7-day forecast</span><span class="card-note">Rain probability</span></div>
+            <div class="forecast-list">
+              <div class="forecast-day is-today"><strong>Today</strong><span class="forecast-icon sunny" aria-label="Partly cloudy"></span><small>30%</small><b>34&deg;<em>27&deg;</em></b></div>
+              <div class="forecast-day"><strong>Thu</strong><span class="forecast-icon partly" aria-label="Partly cloudy"></span><small>25%</small><b>35&deg;<em>27&deg;</em></b></div>
+              <div class="forecast-day"><strong>Fri</strong><span class="forecast-icon rainy" aria-label="Rain"></span><small>60%</small><b>33&deg;<em>26&deg;</em></b></div>
+              <div class="forecast-day"><strong>Sat</strong><span class="forecast-icon rainy" aria-label="Rain"></span><small>75%</small><b>31&deg;<em>25&deg;</em></b></div>
+              <div class="forecast-day"><strong>Sun</strong><span class="forecast-icon partly" aria-label="Partly cloudy"></span><small>35%</small><b>32&deg;<em>26&deg;</em></b></div>
+              <div class="forecast-day"><strong>Mon</strong><span class="forecast-icon sunny" aria-label="Sunny"></span><small>15%</small><b>34&deg;<em>27&deg;</em></b></div>
+              <div class="forecast-day"><strong>Tue</strong><span class="forecast-icon partly" aria-label="Partly cloudy"></span><small>20%</small><b>34&deg;<em>27&deg;</em></b></div>
+            </div>
+          </article>
+
+          <article class="card map-card" id="map">
+            <div class="card-heading"><span>Rainfall outlook</span><label class="period-select"><span class="sr-only">Rainfall period</span><select id="rainfall-window"><option>Next 6 hours</option><option>Next 24 hours</option><option>Tomorrow</option></select></label></div>
+            <div class="map-surface" role="img" aria-label="Illustrative rainfall outlook around New Delhi">
+              <div class="map-grid"></div><span class="place-label place-a">Gurgaon</span><span class="place-label place-b">New Delhi</span><span class="place-label place-c">Noida</span><span class="map-pin" aria-hidden="true"></span><span class="rain-area rain-one"></span><span class="rain-area rain-two"></span>
+              <p class="map-legend"><i></i> Light rain possible</p>
+            </div>
+          </article>
+
+          <article class="card advisory-card">
+            <div class="card-heading"><span>Today's advice</span><span class="advisory-tag">Everyday life</span></div>
+            <h3>Keep your evening plans flexible.</h3>
+            <p>A thunderstorm is possible later today. Carry rain protection and avoid open areas if lightning begins.</p>
+            <button class="text-action" type="button">See detailed advice</button>
+          </article>
+        </section>
+
+        <footer>Prototype data only. Location names &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>.</footer>
+      </main>
+    </div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
